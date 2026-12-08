@@ -33,18 +33,6 @@ function pillText(card: MemberCard, active: boolean) {
   return "Expired";
 }
 
-function TrackLogo() {
-  return (
-    <svg viewBox="0 0 52 38" aria-hidden="true">
-      <rect x="2" y="2" width="48" height="34" rx="17" fill="none" stroke="#fff" strokeWidth="3" />
-      <rect x="8" y="8" width="36" height="22" rx="11" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="1.5" />
-      <text x="26" y="25" textAnchor="middle" fontFamily="var(--display)" fontWeight="800" fontSize="15" fill="#fff">
-        P
-      </text>
-    </svg>
-  );
-}
-
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <main className="wrap">
@@ -78,7 +66,8 @@ export default async function MemberCardPage({ params }: PageProps<"/membership/
     <Shell>
       <article className={`card${active ? "" : " expired"}`} aria-label={`Member card for ${card.name}`}>
         <header className="band">
-          <TrackLogo />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="logo" src="/membership/prc-logo-white.png" alt="" width={50} height={52} />
           <div>
             <div className="club">Peacehaven Run Club</div>
             <div className="sub">REGISTRATION CARD</div>

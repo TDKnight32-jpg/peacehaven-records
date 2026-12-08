@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Member Card | Peacehaven Run Club",
   description: "Peacehaven Run Club live member card.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  // Name under the icon when a member taps Share → Add to Home Screen. The
+  // icon itself comes from apple-icon.png / icon.png in this folder.
+  appleWebApp: { title: "PRC Card" },
 };
 
 export const viewport: Viewport = {
