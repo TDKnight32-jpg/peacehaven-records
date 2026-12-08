@@ -1,0 +1,59 @@
+/* Live member card — every rule scoped under .membership-page (the wrapper
+ * in app/membership/layout.tsx) so nothing leaks onto the other club sites. */
+
+body:has(.membership-page){margin:0;background:#f7f3e8}
+
+.membership-page{
+  --cream:#f7f3e8; --deep:#276645; --green:#2b8f57; --red:#c62828; --ink:#1d2a22; --muted:#6b756e; --line:#e6e1d3;
+  --display:var(--font-poppins),system-ui,sans-serif;
+  --body:var(--font-work-sans),system-ui,-apple-system,"Segoe UI",sans-serif;
+  flex:1;min-height:100vh;box-sizing:border-box;background:var(--cream);color:var(--ink);
+  font-family:var(--body);font-size:15px;line-height:1.45;color-scheme:light;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+}
+.membership-page *,.membership-page *::before,.membership-page *::after{box-sizing:border-box}
+.membership-page .wrap{max-width:420px;margin:0 auto;display:grid;gap:14px}
+
+.membership-page .topline{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.membership-page .topline .kicker{font-family:var(--display);font-variant:small-caps;font-weight:700;letter-spacing:.08em;color:var(--green);font-size:17px;text-transform:lowercase}
+.membership-page .topline .season{font-family:var(--display);font-weight:600;font-size:13px;color:var(--deep)}
+
+.membership-page .card{position:relative;background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(29,42,34,.06),0 12px 32px -8px rgba(39,102,69,.25)}
+
+.membership-page .band{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.membership-page .band svg{flex:none;width:52px;height:38px}
+.membership-page .band .club{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15}
+.membership-page .band .sub{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.2em;opacity:.85;margin-top:2px}
+
+.membership-page .body{display:flex;gap:16px;padding:18px}
+.membership-page .photo{flex:none;width:112px;height:140px;border-radius:14px;overflow:hidden;background:#eef0ea;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.membership-page .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.membership-page .card.expired .photo img{filter:grayscale(1) contrast(.95);opacity:.85}
+.membership-page .fields{display:grid;gap:10px;align-content:start;min-width:0}
+.membership-page .label{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.membership-page .value{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.membership-page .pill{display:inline-block;margin-top:3px;padding:3px 10px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:12.5px;background:rgba(43,143,87,.12);color:var(--deep)}
+.membership-page .card.expired .pill{background:rgba(198,40,40,.1);color:var(--red)}
+
+.membership-page .dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px;padding:14px 0 16px;border-top:1px solid var(--line)}
+
+.membership-page .status{display:flex;align-items:center;gap:10px;padding:14px 18px;color:#fff;font-family:var(--display);font-weight:600;font-size:15px;background:var(--green)}
+.membership-page .card.expired .status{background:var(--red)}
+.membership-page .status svg{flex:none;width:22px;height:22px}
+
+.membership-page .stamp{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none;
+  font-family:var(--display);font-weight:800;font-size:52px;letter-spacing:.12em;color:var(--red);
+  border:5px solid var(--red);border-radius:12px;padding:2px 18px;opacity:.85;background:rgba(255,255,255,.55);mix-blend-mode:multiply}
+
+.membership-page .checked{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted)}
+.membership-page .checked .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(43,143,87,.18)}
+.membership-page .checked.bad .dot{background:var(--red);box-shadow:0 0 0 4px rgba(198,40,40,.16)}
+.membership-page .checked b{color:var(--ink);font-weight:600}
+
+.membership-page .small{font-size:12px;color:var(--muted);padding:0 4px;margin:0}
+.membership-page .hint{font-size:12px;font-weight:500;color:var(--deep);text-align:center;margin:4px 0 0}
+
+.membership-page .notfound{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 12px 32px -8px rgba(39,102,69,.2)}
+.membership-page .notfound h1{font-family:var(--display);font-weight:700;font-size:22px;color:var(--deep);margin:8px 0}
+.membership-page .notfound p{margin:0;color:var(--muted)}
