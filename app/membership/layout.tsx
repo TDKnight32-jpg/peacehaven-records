@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Work_Sans } from "next/font/google";
+import { poppins, workSans } from "@/lib/brand-fonts";
 import "./membership.css";
 
 // Every /membership route (membership.peacehavenrunclub.com is rewritten here
@@ -14,18 +14,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: "#f7f3e8",
 };
-
-const poppins = Poppins({
-  weight: ["500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
-});
-
-const workSans = Work_Sans({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-work-sans",
-});
 
 export default function MembershipLayout({ children }: LayoutProps<"/membership">) {
   return <div className={`membership-page ${poppins.variable} ${workSans.variable}`}>{children}</div>;

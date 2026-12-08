@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Work_Sans } from "next/font/google";
+import { poppins, workSans } from "@/lib/brand-fonts";
 import { SiteHeader } from "@/components/site-header";
 
 // The real club brand's actual typefaces (confirmed from the live site:
@@ -9,18 +9,8 @@ import { SiteHeader } from "@/components/site-header";
 // free/self-hostable font; Work Sans Light is the closest common open
 // substitute (same geometric-humanist, light-weight family), used here
 // until/unless a licensed Avenir is available. Both loaded here, not the
-// root layout, so neither ships to Records/GP pages.
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-});
+// root layout, so neither ships to Records/GP pages. Declared in
+// lib/brand-fonts.ts so the member cards can share them.
 
 // Overrides the root layout's title for every /c25k route — same host-aware
 // trick as app/gp/layout.tsx (see the comment there for why this works
